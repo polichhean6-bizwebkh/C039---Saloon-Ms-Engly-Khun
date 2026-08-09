@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salon Admin Dashboard — Ms. Engly Khun Salon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Battambang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/dashboard.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark">EK</span>
+      <div class="brand-text">
+        <strong>Engly Khun</strong>
+        <small data-i18n="sidebar.subtitle">Salon Admin</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-page="overview">
+        <span class="nav-icon">◫</span><span data-i18n="nav.overview">Overview</span>
+      </button>
+      <button class="nav-item" data-page="bookings">
+        <span class="nav-icon">▤</span><span data-i18n="nav.bookings">Bookings</span>
+      </button>
+      <button class="nav-item" data-page="walkin">
+        <span class="nav-icon">✚</span><span data-i18n="nav.walkin">Walk-in Entry</span>
+      </button>
+      <button class="nav-item" data-page="webinbox">
+        <span class="nav-icon">✉</span><span data-i18n="nav.webinbox">Website Inbox</span>
+      </button>
+      <button class="nav-item" data-page="staff">
+        <span class="nav-icon">☺</span><span data-i18n="nav.staff">Staff</span>
+      </button>
+      <button class="nav-item owner-only" data-page="incentive-scheme">
+        <span class="nav-icon">%</span><span data-i18n="nav.incentiveScheme">Incentive Scheme</span>
+      </button>
+      <button class="nav-item" data-page="incentive-records">
+        <span class="nav-icon">$</span><span data-i18n="nav.incentiveRecords">Incentive Records</span>
+      </button>
+      <button class="nav-item" data-page="reports">
+        <span class="nav-icon">📊</span><span data-i18n="nav.reports">Reports</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <span class="nav-icon">⚙</span><span data-i18n="nav.settings">Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <a href="../" class="back-site" data-i18n="sidebar.backToSite">← Back to Website</a>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="hamburger" id="hamburger">☰</button>
+      <h1 class="page-title" id="pageTitle" data-i18n="nav.overview">Overview</h1>
+
+      <div class="topbar-right">
+        <div class="role-pill" id="rolePill">
+          <span data-i18n="topbar.role">Role</span><span data-i18n="topbar.colon">:</span> <strong id="roleLabel">Owner</strong>
+        </div>
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="km">ខ្មែរ</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="content" id="content">
+
+      <!-- ===== OVERVIEW PAGE ===== -->
+      <section class="page active" id="page-overview">
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="panel-grid">
+          <div class="panel panel-wide">
+            <div class="panel-head">
+              <h3 data-i18n="overview.recentBookings">Recent Bookings</h3>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="recentBookingsTable">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 data-i18n="overview.staffPerformance">Staff Performance</h3>
+            </div>
+            <div id="staffPerformanceList" class="staff-perf-list"></div>
+          </div>
+        </div>
+
+        <div class="panel-grid panel-grid-3">
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="overview.bySource">Bookings by Source</h3></div>
+            <div id="chartSource" class="chart-box"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="overview.byStatus">Bookings by Status</h3></div>
+            <div id="chartStatus" class="chart-box"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="overview.topStaff">Top Staff by Incentive</h3></div>
+            <div id="chartTopStaff" class="chart-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== BOOKING MANAGEMENT PAGE ===== -->
+      <section class="page" id="page-bookings">
+        <div class="filter-bar" id="bookingFilters">
+          <input type="date" id="filterDate" class="filter-input">
+          <select id="filterService" class="filter-input"></select>
+          <select id="filterStaff" class="filter-input"></select>
+          <select id="filterStatus" class="filter-input"></select>
+          <select id="filterSource" class="filter-input"></select>
+          <button class="btn-mini" id="clearFilters" data-i18n="filters.clear">Clear</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="data-table" id="bookingsTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== WALK-IN ENTRY PAGE ===== -->
+      <section class="page" id="page-walkin">
+        <div class="panel panel-form">
+          <div class="panel-head"><h3 data-i18n="walkin.title">Add Walk-in Customer</h3></div>
+          <form id="walkinForm" class="dash-form">
+            <div class="form-row">
+              <div class="form-field">
+                <label data-i18n="form.customerName">Customer Name</label>
+                <input type="text" id="wCustName" required>
+              </div>
+              <div class="form-field">
+                <label data-i18n="form.phone">Phone</label>
+                <input type="tel" id="wPhone" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label data-i18n="form.service">Service</label>
+                <select id="wService" required></select>
+              </div>
+              <div class="form-field">
+                <label data-i18n="form.staff">Assigned Staff</label>
+                <select id="wStaff" required></select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label data-i18n="form.date">Date</label>
+                <input type="date" id="wDate" required>
+              </div>
+              <div class="form-field">
+                <label data-i18n="form.time">Time</label>
+                <input type="time" id="wTime" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label data-i18n="form.price">Service Price ($)</label>
+                <input type="number" id="wPrice" min="0" step="0.5" required>
+              </div>
+              <div class="form-field">
+                <label data-i18n="form.notes">Notes</label>
+                <input type="text" id="wNotes">
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" data-i18n="form.addBooking">Add Booking</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===== WEBSITE INBOX PAGE ===== -->
+      <section class="page" id="page-webinbox">
+        <div class="panel">
+          <div class="panel-head"><h3 data-i18n="webinbox.title">Website Booking Inbox</h3></div>
+          <div class="table-wrap">
+            <table class="data-table" id="webinboxTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== STAFF PAGE ===== -->
+      <section class="page" id="page-staff">
+        <div class="cards-grid" id="staffCards"></div>
+      </section>
+
+      <!-- ===== INCENTIVE SCHEME PAGE (Owner Only) ===== -->
+      <section class="page" id="page-incentive-scheme">
+        <div id="incentiveSchemeOwnerNote" class="owner-note" data-i18n="incentiveScheme.viewOnlyNote">
+          You are viewing as Cashier/Admin — incentive scheme is view-only.
+        </div>
+        <div class="cards-grid" id="incentiveSchemeCards"></div>
+      </section>
+
+      <!-- ===== INCENTIVE RECORDS PAGE ===== -->
+      <section class="page" id="page-incentive-records">
+        <div class="panel">
+          <div class="panel-head"><h3 data-i18n="incentiveRecords.title">Incentive Records</h3></div>
+          <div class="table-wrap">
+            <table class="data-table" id="incentiveRecordsTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== REPORTS PAGE ===== -->
+      <section class="page" id="page-reports">
+        <div class="panel-grid panel-grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="reports.bookingSummary">Booking Summary</h3></div>
+            <div id="reportBookingSummary" class="report-block"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="reports.sourceSummary">Booking Source Summary</h3></div>
+            <div id="reportSourceSummary" class="report-block"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="reports.incentiveByStaff">Incentive Total by Staff</h3></div>
+            <div id="reportIncentiveByStaff" class="report-block"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="reports.topStaff">Top Staff by Completed Services</h3></div>
+            <div id="reportTopStaff" class="report-block"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="reports.servicePopularity">Service Popularity</h3></div>
+            <div id="reportServicePopularity" class="report-block"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="reports.revenue">Revenue Estimate (Demo)</h3></div>
+            <div id="reportRevenue" class="report-block"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SETTINGS PAGE ===== -->
+      <section class="page" id="page-settings">
+        <div class="panel panel-form">
+          <div class="panel-head"><h3 data-i18n="settings.title">Demo Controls</h3></div>
+
+          <div class="settings-row">
+            <span data-i18n="settings.language">Language</span>
+            <div class="lang-switch">
+              <button class="lang-btn active" data-lang="km">ខ្មែរ</button>
+              <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <span data-i18n="settings.roleView">Role Preview</span>
+            <div class="role-switch">
+              <button class="role-btn active" data-role="owner" data-i18n="settings.owner">Owner</button>
+              <button class="role-btn" data-role="cashier" data-i18n="settings.cashier">Cashier / Admin</button>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <span data-i18n="settings.resetData">Reset Demo Data</span>
+            <button class="btn-danger" id="resetDataBtn" data-i18n="settings.resetBtn">Reset All Data</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL (view / edit / assign) ============ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Booking Detail</h3>
+      <button class="modal-close" id="modalClose">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast"></div>
+
+<script src="../assets/dashboard.js"></script>
+</body>
+</html>
